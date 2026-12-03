@@ -19,8 +19,12 @@ def main() -> None:
     frames = []
     with zipfile.ZipFile(args.primary) as archive:
         candidates = [
-            f for f in archive.namelist() 
-            if "NIFTY_5_YRS" in f.upper() and f.upper().endswith(".CSV") and "NIFTY 50" in f.upper()
+            f for f in archive.namelist()
+            if "NIFTY_5_YRS" in f.upper()
+            and f.upper().endswith(".CSV")
+            and "NIFTY 50" in f.upper()
+            and not f.startswith("__MACOSX/")
+            and not Path(f).name.startswith("._")
         ]
         
         if not candidates:
@@ -37,7 +41,7 @@ def main() -> None:
             close_col = next((c for c in df.columns if 'CLOSE' in c.upper()), None)
             
             if not date_col or not close_col:
-                print(f"Skipping {target}: Missing Date/Close columns. Found headers: {df.columns.tolist()}")
+                print(f"Skipping invalid CSV: {Path(target).name}")
                 continue
                 
             df['Date'] = pd.to_datetime(df[date_col], format='mixed', dayfirst=True, errors='coerce').dt.normalize()

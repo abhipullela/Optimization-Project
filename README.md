@@ -254,8 +254,6 @@ python src/data/adjust_prices.py
 
 python src/data/extract_benchmark.py
 
-python src/features/build_features.py
-
 python src/models/model2_ranker.py
 
 python src/models/evaluate_ranker.py
