@@ -52,8 +52,11 @@ Optimization-Project/
 ├── results/
 │   └── figures/
 │
+├── Project Information.pdf
+├── ML-Assisted-Portfolio-Optimization-Under-Reailistic-Trading-Constraints.pptx
 ├── requirements.txt
-└── README.md
+├── README.md
+└── Project_Report.pdf
 ```
 
 ## 3. Requirements
